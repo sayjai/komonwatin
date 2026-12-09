@@ -68,6 +68,12 @@
   .row .btn { flex:1; padding:10px; text-align:center; }
   .btn.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
   #ferr { color:var(--red); font-size:14px; margin-top:8px; min-height:18px; }
+  #alert { display:none; margin:10px 12px 0; background:#fff3e0; border:1px solid var(--amber); border-radius:14px; padding:12px; font-size:14px; }
+  #alert.open { display:block; }
+  #alert b { display:block; font-size:15px; margin-bottom:2px; }
+  #alert div.ln { margin-top:6px; line-height:1.4; }
+  #alert .btn { margin-top:10px; padding:5px 14px; }
+  header .acts { display:flex; gap:6px; }
   #login { position:fixed; inset:0; background:var(--bg); z-index:20; display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
   #login.open { display:flex; }
   #login img { width:88px; height:88px; border-radius:20px; }
@@ -81,8 +87,9 @@
 <body>
 <header>
   <h1>ติดตามหนังสือราชการ</h1>
-  <div class="sub"><span id="stamp">กำลังโหลด…</span><button id="reload" type="button">โหลดใหม่</button></div>
+  <div class="sub"><span id="stamp">กำลังโหลด…</span><span class="acts"><button id="bell" type="button" style="display:none">เปิดแจ้งเตือน</button><button id="reload" type="button">โหลดใหม่</button></span></div>
 </header>
+<div id="alert"></div>
 <div class="tabs" id="tabs"></div>
 <div id="list"><div class="msg">กำลังโหลดข้อมูล…</div></div>
 
@@ -253,6 +260,7 @@
     state.statusList = res.statusList || [];
     state.noDue = res.noDue || state.noDue;
     var n = new Date();
+    showAlerts();
     $('stamp').textContent = 'อัปเดตล่าสุด ' + pad(n.getHours()) + ':' + pad(n.getMinutes()) + ' น.' + (state.role === 'edit' ? '' : ' · ดูอย่างเดียว');
     render();
   }
@@ -261,6 +269,98 @@
     list.appendChild(el('div', 'msg err', 'โหลดข้อมูลไม่สำเร็จ: ' + (e && e.message ? e.message : e)));
     $('stamp').textContent = 'โหลดไม่สำเร็จ';
   }
+  // ---------- แถบแจ้งเตือนและเสียงในแอป ----------
+  var audioCtx = null, pendingBeep = false, lastSig = '', memStore = {};
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; } }
+  function lsSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+  function beep() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      [0, 0.24].forEach(function (at, i) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain(), t0 = audioCtx.currentTime + at;
+        o.type = 'sine'; o.frequency.value = i ? 1175 : 880;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t0); o.stop(t0 + 0.22);
+      });
+      return audioCtx.state === 'running';
+    } catch (e) { return false; }
+  }
+  document.addEventListener('pointerdown', function () { if (pendingBeep) { pendingBeep = false; beep(); } });
+  function showAlerts() {
+    var box = $('alert'); box.textContent = '';
+    var today = [], tom = [], fresh = [], seen = null;
+    try { seen = JSON.parse(lsGet('seen') || 'null'); } catch (e) {}
+    var keys = state.tasks.map(function (t) { return t.id + '|' + t.title; });
+    state.tasks.forEach(function (t) {
+      if (kind(t) === 'done') return;
+      var d = parseDue(t.due), n = d ? daysLeft(d) : null;
+      if (n === 0) today.push(t); else if (n === 1) tom.push(t);
+      if (seen && seen.indexOf(t.id + '|' + t.title) < 0) fresh.push(t);
+    });
+    if (!seen) lsSet('seen', JSON.stringify(keys));
+    var name = function (t) { return (t.id && t.id !== '-' ? t.id + ' ' : '') + t.title; };
+    var sig = toIso(new Date()) + '#' + today.map(name).join('|') + '#' + tom.map(name).join('|') + '#' + fresh.map(name).join('|');
+    if ((!today.length && !tom.length && !fresh.length) || lsGet('ack') === sig) { box.className = ''; return; }
+    box.appendChild(el('b', '', 'แจ้งเตือน'));
+    [['ครบกำหนดวันนี้', today], ['ครบกำหนดพรุ่งนี้', tom], ['หนังสือเข้าใหม่', fresh]].forEach(function (g) {
+      g[1].forEach(function (t) { box.appendChild(el('div', 'ln', g[0] + ': ' + name(t))); });
+    });
+    var ok = el('button', 'btn', 'รับทราบ'); ok.type = 'button';
+    ok.onclick = function () { lsSet('ack', sig); lsSet('seen', JSON.stringify(keys)); box.className = ''; };
+    box.appendChild(ok);
+    box.className = 'open';
+    if (sig !== lastSig) { lastSig = sig; if (!beep()) pendingBeep = true; }
+  }
+
+  // ---------- การแจ้งเตือนแบบ Push (ทำงานแม้ปิดแอป) ----------
+  var pushOk = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function api(action, payload) {
+    payload.action = action; payload.pin = getPass() || memPass;
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.ok) throw new Error(d.error); return d; });
+  }
+  function bellLabel() {
+    if (!pushOk) return;
+    var on = Notification.permission === 'granted' && lsGet('pushOn') === '1';
+    $('bell').style.display = '';
+    $('bell').textContent = on ? 'แจ้งเตือน: เปิด' : 'เปิดแจ้งเตือน';
+  }
+  function bellNote(text) {
+    var box = $('alert'); box.textContent = '';
+    box.appendChild(el('b', '', 'การแจ้งเตือน'));
+    box.appendChild(el('div', 'ln', text));
+    box.className = 'open';
+  }
+  function enablePush() {
+    var token = '';
+    $('bell').disabled = true;
+    Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') throw new Error('ยังไม่ได้อนุญาตการแจ้งเตือน กรุณาเปิดในการตั้งค่าของเครื่อง');
+      return Promise.all([navigator.serviceWorker.ready, api('pushkey', {})]);
+    }).then(function (r) {
+      var raw = atob(r[1].key.replace(/-/g, '+').replace(/_/g, '/')), key = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) key[i] = raw.charCodeAt(i);
+      return r[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    }).then(function (sub) {
+      return api('subscribe', { sub: { endpoint: sub.endpoint } });
+    }).then(function (d) {
+      token = d.token;
+      return caches.open('tidtam-cfg').then(function (c) { return c.put('token', new Response(token)); });
+    }).then(function () {
+      lsSet('pushOn', '1'); bellLabel(); $('bell').disabled = false;
+      bellNote('เปิดการแจ้งเตือนแล้ว กำลังส่งข้อความทดสอบมาที่เครื่องนี้');
+      return api('testpush', { token: token });
+    }).catch(function (e) {
+      $('bell').disabled = false;
+      bellNote('เปิดการแจ้งเตือนไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+    });
+  }
+
   function getPass() { try { return localStorage.getItem('pass') || ''; } catch (e) { return memPass; } }
   function setPass(v) { memPass = v; try { if (v) localStorage.setItem('pass', v); else localStorage.removeItem('pass'); } catch (e) {} }
   function showLogin(msg) {
@@ -354,6 +454,8 @@
   }
 
   $('reload').onclick = load;
+  $('bell').onclick = enablePush;
+  bellLabel();
   $('fcancel').onclick = closeForm;
   $('fsave').onclick = save;
   $('fnodue').onchange = function () { $('fdue').disabled = this.checked; };
