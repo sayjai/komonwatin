@@ -1,5 +1,5 @@
 // เก็บเฉพาะไฟล์หน้าแอปไว้ในเครื่องเพื่อให้เปิดเร็ว ข้อมูลทะเบียนดึงสดจากเซิร์ฟเวอร์ทุกครั้ง
-const CACHE = 'tidtam-v5';
+const CACHE = 'tidtam-v6';
 const CFG = 'tidtam-cfg';
 const API_URL = 'https://script.google.com/macros/s/AKfycbz3wZ_MH4pbR3HL8ecbLtW-WH1-nzYjCZnhIcyyAq2lHrj19XquX1aMEJJaNTiaL5UU/exec';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
