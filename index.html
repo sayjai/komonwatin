@@ -48,6 +48,7 @@
   .due.over { color:var(--red); }
   .ev { font-weight:700; font-size:15px; margin-top:5px; color:var(--red); }
   .ev span { font-weight:400; }
+  .ev .lbl { font-weight:700; color:#1557b0; }
   .warn { color:var(--red); font-weight:700; }
   .more { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); font-size:14px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
   .more.open { display:block; }
@@ -229,7 +230,9 @@
     if (d) body.appendChild(el('div', 'due' + (k === 'over' ? ' over' : ''), 'ส่งภายใน' + WDF[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + MO[d.getMonth()] + ' ' + (d.getFullYear() + 543)));
     events(t).forEach(function (e) {
       if (daysLeft(e.d) < 0) return;
-      var ev = el('div', 'ev', 'นัดหมาย: ' + dayText(e.d));
+      var ev = el('div', 'ev');
+      ev.appendChild(el('span', 'lbl', 'นัดหมาย: '));
+      ev.appendChild(document.createTextNode(dayText(e.d)));
       if (e.text) ev.appendChild(el('span', '', ' · ' + e.text));
       body.appendChild(ev);
     });
