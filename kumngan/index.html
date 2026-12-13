@@ -84,6 +84,7 @@ nav.tabs>button:hover,nav.tabs>button[aria-current="page"],nav.tabs>button[aria-
     <button type="button" data-tab="invite">หนังสือเชิญประชุมคณะกรรมการ</button>
     <button type="button" data-tab="bk01">แบบ บก.01 วงเงินงบประมาณและราคากลาง</button>
     <button type="button" data-tab="site">หนังสือแจ้งส่งมอบพื้นที่และให้เริ่มงาน</button>
+    <button type="button" data-tab="admin">ตรวจรับงานและบริหารสัญญา (ใบตรวจรับ ขยายเวลา ความชำรุดบกพร่อง ประเมินผู้รับจ้าง)</button>
     <button type="button" data-tab="daily" data-goto="list-orders">บันทึกรายงานการสั่งหยุดงานหรือพักงาน</button>
     <button type="button" data-tab="progress" data-goto="r4">บันทึกรายงานวันเริ่มงานและวันครบกำหนดงวด</button>
     <button type="button" data-tab="progress" data-goto="r4">ใบส่งมอบบันทึกรายวันรายงวด</button>
@@ -492,6 +493,54 @@ body.ro main input:disabled,body.ro main textarea:disabled,body.ro main select:d
 #site h2{font-size:20px;margin-bottom:4px}
 #site .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 </style>
+<section id="admin" aria-labelledby="s13" data-view="admin" hidden>
+  <h2 id="s13">ตรวจรับงานและบริหารสัญญา</h2>
+  <p class="hint">เลือกแบบ กรอกข้อมูล แล้วกด "ร่างเนื้อความ" ระบบจะร่างจากข้อมูลโครงการและงวดงาน แก้ข้อความได้ก่อนดาวน์โหลด แบบเหล่านี้ระเบียบไม่ได้กำหนดรูปแบบตายตัว จึงร่างตามสาระที่ระเบียบกำหนด</p>
+  <div class="grid2">
+    <label class="full"><span class="lbl">แบบที่ต้องการ</span><select id="ad-type" data-bind="admin.type">
+      <option value="accept">ใบตรวจรับงานจ้างรายงวด (ใบรับรองผลการปฏิบัติงาน) ข้อ 176 (4)</option>
+      <option value="extend">บันทึกเสนอความเห็นขยายเวลา งดหรือลดค่าปรับ มาตรา 102 และข้อ 182</option>
+      <option value="defect">บันทึกรายงานผลการตรวจสอบความชำรุดบกพร่อง</option>
+      <option value="score">บันทึกรายงานเหตุเพื่อประเมินผลผู้รับจ้าง ระเบียบฯ (ฉบับที่ 3) พ.ศ. 2569</option></select></label>
+    <label><span class="lbl">ที่ (เลขที่บันทึก)</span><input type="text" data-bind="admin.no"></label>
+    <label><span class="lbl">วันที่ของเอกสาร</span><input type="date" data-bind="admin.date"></label>
+    <label class="full" data-ad="extend defect score"><span class="lbl">เรียน</span><input type="text" data-bind="admin.to"></label>
+    <label data-ad="accept"><span class="lbl">งวดงานที่ตรวจรับ</span><select id="ad-inst" data-bind="admin.inst"></select></label>
+    <label data-ad="accept"><span class="lbl">หนังสือส่งมอบงานของผู้รับจ้าง เลขที่</span><input type="text" data-bind="admin.sendNo"></label>
+    <label data-ad="accept"><span class="lbl">หนังสือส่งมอบงาน ลงวันที่</span><input type="date" data-bind="admin.sendDate"></label>
+    <label data-ad="accept"><span class="lbl">วันที่งานแล้วเสร็จ</span><input type="date" data-bind="admin.doneDate"></label>
+    <label data-ad="accept"><span class="lbl">วันที่คณะกรรมการตรวจรับ</span><input type="date" data-bind="admin.checkOn"></label>
+    <label data-ad="accept"><span class="lbl">ส่งมอบเกินกำหนด (วัน) เว้นว่างถ้าไม่เกิน</span><input type="text" data-bind="admin.lateDays" inputmode="numeric"></label>
+    <label data-ad="extend"><span class="lbl">เรื่องที่ผู้รับจ้างขอ</span><select data-bind="admin.mode"><option value="ขยายเวลาทำการตามสัญญา">ขยายเวลาทำการตามสัญญา</option><option value="งดหรือลดค่าปรับ">งดหรือลดค่าปรับ</option></select></label>
+    <label data-ad="extend"><span class="lbl">หนังสือของผู้รับจ้าง เลขที่</span><input type="text" data-bind="admin.reqNo"></label>
+    <label data-ad="extend"><span class="lbl">หนังสือของผู้รับจ้าง ลงวันที่</span><input type="date" data-bind="admin.reqDate"></label>
+    <label data-ad="extend"><span class="lbl">จำนวนวันที่ขอ</span><input type="text" data-bind="admin.reqDays" inputmode="numeric"></label>
+    <label data-ad="extend"><span class="lbl">จำนวนวันที่เห็นควรให้</span><input type="text" data-bind="admin.giveDays" inputmode="numeric"></label>
+    <label data-ad="extend"><span class="lbl">วันที่เหตุสิ้นสุด</span><input type="date" data-bind="admin.causeEnd"></label>
+    <label class="full" data-ad="extend"><span class="lbl">ประเภทของเหตุตามมาตรา 102</span><select data-bind="admin.causeType">
+      <option>เหตุเกิดจากความผิดหรือความบกพร่องของหน่วยงานของรัฐ</option><option>เหตุสุดวิสัย</option><option>เหตุเกิดจากพฤติการณ์อันหนึ่งอันใดที่คู่สัญญาไม่ต้องรับผิดตามกฎหมาย</option><option>เหตุอื่นตามที่กำหนดในกฎกระทรวง</option></select></label>
+    <label class="full" data-ad="extend"><span class="lbl">ข้อเท็จจริงของเหตุที่อ้าง</span><textarea rows="3" data-bind="admin.cause" placeholder="เช่น ฝนตกหนักต่อเนื่องจนทำงานหลังคาไม่ได้ ตามบันทึกประจำวันของผู้ควบคุมงาน"></textarea></label>
+    <label data-ad="defect"><span class="lbl">วันที่ตรวจรับงานงวดสุดท้าย</span><input type="date" data-bind="admin.acceptDate"></label>
+    <label data-ad="defect"><span class="lbl">วันที่ตรวจสอบสภาพงาน</span><input type="date" data-bind="admin.defectDate"></label>
+    <label class="full" data-ad="defect"><span class="lbl">ความชำรุดบกพร่องที่พบ (เว้นว่างถ้าไม่พบ)</span><textarea rows="3" data-bind="admin.defect"></textarea></label>
+    <label data-ad="score"><span class="lbl">วันที่เกิดเหตุ</span><input type="date" data-bind="admin.evDate"></label>
+    <label class="full" data-ad="score"><span class="lbl">กรณีที่อาจเข้าข่าย (คะแนนตามสรุประเบียบ ตรวจกับตัวบทก่อนใช้)</span><select data-bind="admin.evType">
+      <option value="ส่งมอบงานล่าช้าจนมีค่าปรับเกินร้อยละ 10 ของวงเงินค่าจ้าง|30">ส่งมอบงานล่าช้าจนค่าปรับเกินร้อยละ 10 ของวงเงินค่าจ้าง (30 คะแนน)</option>
+      <option value="ถูกบอกเลิกสัญญา|60">ถูกบอกเลิกสัญญา (60 คะแนน)</option>
+      <option value="ปฏิบัติงานไม่เป็นไปตามมาตรฐานของหลักวิชาช่างหรือประมาทเลินเล่ออย่างร้ายแรง เป็นเหตุให้มีผู้ถึงแก่ความตาย|60">ไม่ได้มาตรฐานหรือประมาทร้ายแรง มีผู้เสียชีวิต (60 คะแนน)</option>
+      <option value="ปฏิบัติงานไม่เป็นไปตามมาตรฐานของหลักวิชาช่างหรือประมาทเลินเล่ออย่างร้ายแรง เป็นเหตุให้มีผู้บาดเจ็บสาหัส|30">ไม่ได้มาตรฐานหรือประมาทร้ายแรง มีผู้บาดเจ็บสาหัส (30 คะแนน)</option>
+      <option value="ทรัพย์สินเสียหาย ต้องหยุดงานชั่วคราว กระทบแผนงาน และกระทบประโยชน์สาธารณะ|10">ทรัพย์สินเสียหาย หยุดงาน กระทบแผนงานและประโยชน์สาธารณะ (10 คะแนน)</option>
+      <option value="ทรัพย์สินเสียหาย ต้องหยุดงานชั่วคราว และกระทบแผนงาน|5">ทรัพย์สินเสียหาย หยุดงาน กระทบแผนงาน (5 คะแนน)</option>
+      <option value="ไม่แก้ไขงานที่ไม่ได้มาตรฐานหรือไม่ปฏิบัติตามมาตรฐานความปลอดภัยภายในเวลาที่หน่วยงานแจ้ง|10">ไม่แก้ไขงานที่ไม่ได้มาตรฐานหรือความปลอดภัยภายในเวลาที่แจ้ง (10 คะแนน)</option>
+      <option value="ไม่แก้ไขความชำรุดบกพร่องในระยะเวลารับประกันตามกำหนด|">ไม่แก้ไขความชำรุดบกพร่องในระยะรับประกัน (คะแนนตามระดับ)</option></select></label>
+    <label class="full" data-ad="score"><span class="lbl">ข้อเท็จจริงที่เกิดขึ้น</span><textarea rows="3" data-bind="admin.evDetail"></textarea></label>
+  </div>
+  <p class="hint" data-ad="score">ระเบียบฯ (ฉบับที่ 3) ใช้กับงานก่อสร้างอาคารสูง อาคารขนาดใหญ่พิเศษ หรืออาคารชุมนุมคน ตามกฎหมายควบคุมอาคาร ของทุกหน่วยงาน การประเมินจริงทำในระบบ e-GP ตามหนังสือกรมบัญชีกลาง ด่วนที่สุด ที่ กค 0433.4/ว 507 ลงวันที่ 10 กรกฎาคม 2569 บันทึกนี้ใช้รายงานเหตุภายในวิทยาลัยเท่านั้น ให้งานพัสดุตรวจก่อนว่าโครงการนี้เข้าข่ายหรือไม่</p>
+  <div class="btns"><button type="button" id="btn-addraft">ร่างเนื้อความจากข้อมูล</button></div>
+  <label><span class="lbl">เนื้อความ (ย่อหน้าละหนึ่งบรรทัด แก้ไขได้)</span><textarea id="ad-body" rows="12"></textarea></label>
+  <div class="btns"><button type="button" class="primary" id="btn-admin" disabled>ดาวน์โหลดเอกสาร (Word)</button></div>
+  <p class="status" id="admin-status" role="status"></p>
+</section>
 <section id="site" aria-labelledby="s12" data-view="site" hidden>
   <h2 id="s12">หนังสือแจ้งส่งมอบพื้นที่และให้เริ่มงาน</h2>
   <p class="hint">หนังสือภายนอกถึงผู้รับจ้าง จัดรูปแบบตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ ชื่อโครงการ ผู้รับจ้าง เลขที่สัญญา ค่าจ้าง และวันเริ่มงาน ดึงจากข้อมูลโครงการและตารางงวดงาน ช่องที่เว้นว่างจะเป็นเส้นจุดในไฟล์ Word</p>
@@ -1371,12 +1420,17 @@ function buildMemo(d, JSZipLib, outType) {
   d.thaiDigits = true; d.font = 'TH SarabunPSK'; d.memoPage = true;
   var k = docxKit(d, JSZipLib, outType), R = k.R, P = k.P, TBL = k.TBL, p = d.project || {}, m = d.memo || {};
   var hd = function (t) { return { text: t, b: true, jc: 'center', shade: true }; }, J = { ind: 1418, jc: 'thaiDistribute' };
-  var body = k.memoHead({ dept: d.dept || p.agency, docNo: m.docNo || '', date: m.date, subject: m.subject, to: m.to });
+  var body = m.plainTitle
+    ? P(R(m.plainTitle, { b: true, sz: 40 }), { jc: 'center', after: 120 }) + (m.place ? P(R(m.place), { jc: 'right' }) : '') + P(R(m.dateLine || ''), { jc: 'right', after: 120 })
+    : k.memoHead({ dept: d.dept || p.agency, docNo: m.docNo || '', date: m.date, subject: m.subject, to: m.to });
   (m.paras || []).forEach(function (t) { body += P(R(t), J); });
   (m.items || []).forEach(function (t, i) { body += P(R((i + 1) + '. ' + t), J); });
   if (m.table) body += P('', {}) + TBL(m.table.widths, [m.table.head.map(hd)].concat(m.table.rows.map(function (r) { return r.map(function (c, i) { return { text: c, jc: i === 1 ? 'left' : 'center', blank: true }; }); })), { header: true });
   if (m.closing) body += P(R(m.closing), { ind: 1418, jc: 'thaiDistribute', before: 120, after: 240 });
-  body += k.signTable(k.sups(p).map(function (u) {
+  if (m.signers) body += k.signTable(m.signers.map(function (u) {
+    return { xml: P(k.signLine(u.label || '', null), { jc: 'center', before: 240 }) + P(R('(' + (u.name || '....................................') + ')'), { jc: 'center' }) };
+  }));
+  else body += k.signTable(k.sups(p).map(function (u) {
     return { xml: P(k.signLine('ผู้ควบคุมงาน', (d.sigSups || [])[u.i]), { jc: 'center', before: 240 }) + P(R('(' + (u.name || '....................................') + ')'), { jc: 'center' }) +
       P(R(u.pos ? 'ตำแหน่ง ' + u.pos : 'ตำแหน่ง ............................'), { jc: 'center' }) };
   }));
@@ -1650,6 +1704,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
       desc: 'ปรับปรุงหอประชุมวิทยาลัยอาชีวศึกษาเพชรบุรี ประกอบด้วยงานรื้อถอน งานหลังคาและรางน้ำ งานผนัง งานฝ้าเพดาน งานประตูและหน้าต่าง งานพื้นและเวที งานสี งานระบบไฟฟ้า และครุภัณฑ์ประกอบอาคาร',
       docs: '6.1 แบบแสดงรายการ ปริมาณงาน และราคา ค่างานต้นทุน (แบบ ปร.1)\n6.2 แบบสรุปค่าก่อสร้าง (แบบ ปร.1 (ก))\n6.3 แบบแสดงรายการ ปริมาณงาน และราคา ครุภัณฑ์จัดซื้อ (แบบ ปร.2) และแบบสรุปค่าครุภัณฑ์จัดซื้อ (แบบ ปร.2 (ก))\n6.4 แบบสรุปราคากลางงานก่อสร้างอาคาร (แบบ ปร.4)',
       c1: 'นางสายใจ รามพันธ์', c1Pos: 'ประธานกรรมการ', c2: 'นายอรุณ หวังอารี', c2Pos: 'กรรมการ', c3: 'นางสาวสุพรรณนาลักษณ์ จิระวังโส', c3Pos: 'กรรมการและเลขานุการ' },
+    admin: { type: 'accept', no: '', date: '', to: 'ผู้อำนวยการวิทยาลัยอาชีวศึกษาเพชรบุรี', inst: '0', sendNo: '', sendDate: '', doneDate: '', checkOn: '', lateDays: '', mode: 'ขยายเวลาทำการตามสัญญา', reqNo: '', reqDate: '', reqDays: '', giveDays: '', causeEnd: '', causeType: 'เหตุสุดวิสัย', cause: '', acceptDate: '', defectDate: '', defect: '', evDate: '', evType: 'ส่งมอบงานล่าช้าจนมีค่าปรับเกินร้อยละ 10 ของวงเงินค่าจ้าง|30', evDetail: '', body: {} },
     meet: { dept: 'ฝ่ายวิชาการ วิทยาลัยอาชีวศึกษาเพชรบุรี', com: 'sup', no: '', date: '', time: '13.30 น.', place: 'ห้องประชุมวิทยาลัยอาชีวศึกษาเพชรบุรี', docNo: '', docDate: '', order: 'วิทยาลัยอาชีวศึกษาเพชรบุรี ที่ 915/2569 ลงวันที่ 26 ตุลาคม 2569', purpose: '', agenda: '', signer: '', signerPos: '', members: {} },
     inst: { amount: '', threshold: '5', updatedAt: '', rows: [
       { scope: 'รื้อถอน และงานหลังคาและรางน้ำทั้งหมด', pay: '30', due: '35', done: '' },
@@ -1682,7 +1737,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
   var hist = {}, hadLocal = false;
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); hadLocal = !!saved;
-    if (saved) ['project', 'day', 'report', 'week', 'inst', 'meet', 'bk', 'site'].forEach(function (k) { if (saved[k]) Object.assign(state[k], saved[k]); });
+    if (saved) ['project', 'day', 'report', 'week', 'inst', 'meet', 'bk', 'site', 'admin'].forEach(function (k) { if (saved[k]) Object.assign(state[k], saved[k]); });
     if (saved) state.thaiDigits = !!saved.thaiDigits;
     if (saved) state.sched2 = !!saved.sched2;
     Object.keys(LISTS).forEach(function (k) { if (!Array.isArray(state.report[k])) state.report[k] = []; });
@@ -2453,6 +2508,70 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     finally { this.disabled = !downloads; }
   });
 
+  /* ตรวจรับงานและบริหารสัญญา: ร่างเนื้อความจากข้อมูลโครงการ แล้วออกเป็นไฟล์ Word */
+  var ACT = 'พระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560', RULE = 'ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560';
+  function adDate(v) { return v ? thaiDateText(v).replace(' พ.ศ. ', ' ') : '....................'; }
+  function adContract() {
+    var p = state.project, am = parseFloat(String(state.inst.amount || '').replace(/,/g, ''));
+    return 'ตามที่' + (p.agency || 'วิทยาลัยอาชีวศึกษาเพชรบุรี').split(' ')[0] + ' ได้ทำสัญญาจ้าง ' + (p.contractor || '....................') + ' ให้ดำเนินการ' + (p.name || '....................') + ' ตามสัญญาเลขที่ ' + (p.contractNo || '..........') +
+      ' ลงวันที่ ' + adDate(p.signDate) + (isFinite(am) ? ' เป็นเงินค่าจ้างทั้งสิ้น ' + moneyFmt(am) + ' บาท (' + bahtText(am) + ')' : '') + ' กำหนดแล้วเสร็จภายในวันที่ ' + adDate(p.end) + ' นั้น';
+  }
+  function adDraft() {
+    var a = state.admin, p = state.project, rows = state.inst.rows || [], i = parseInt(a.inst, 10) || 0, r = rows[i] || {}, am = parseFloat(String(state.inst.amount || '').replace(/,/g, '')), out = [];
+    if (a.type === 'accept') {
+      var pay = isFinite(am) && isFinite(parseFloat(r.pay)) ? Math.round(am * parseFloat(r.pay)) / 100 : null, late = parseInt(a.lateDays, 10) || 0, fr = parseFloat(p.fineRate), fine = late && isFinite(am) && isFinite(fr) ? Math.round(am * fr) / 100 * late : null;
+      out.push(adContract());
+      out.push('บัดนี้ ผู้รับจ้างได้ส่งมอบงานงวดที่ ' + (i + 1) + (r.scope ? ' ได้แก่ ' + String(r.scope).trim() : '') + ' ตามหนังสือส่งมอบงาน' + (a.sendNo ? ' ที่ ' + a.sendNo : '') + ' ลงวันที่ ' + adDate(a.sendDate) + ' และผู้ควบคุมงานได้รายงานว่าผู้รับจ้างปฏิบัติงานแล้วเสร็จเมื่อวันที่ ' + adDate(a.doneDate));
+      out.push('คณะกรรมการตรวจรับพัสดุได้ตรวจรับงานเมื่อวันที่ ' + adDate(a.checkOn) + ' แล้ว ปรากฏว่างานงวดที่ ' + (i + 1) + ' แล้วเสร็จถูกต้องครบถ้วนตามแบบรูปรายการละเอียดและข้อกำหนดในสัญญา จึงถือว่าผู้รับจ้างส่งมอบงานครบถ้วนตั้งแต่วันที่ ' + adDate(a.sendDate) +
+        (late ? ' ซึ่งเกินกำหนดส่งมอบของงวด ' + late + ' วัน' + (fine != null ? ' คิดเป็นค่าปรับ ' + moneyFmt(fine) + ' บาท (' + bahtText(fine) + ')' : ' ให้คิดค่าปรับตามสัญญา') : ' ซึ่งอยู่ภายในกำหนดส่งมอบของงวด'));
+      out.push('ผู้รับจ้างควรได้รับเงินค่าจ้างงวดที่ ' + (i + 1) + (pay != null ? ' เป็นเงิน ' + moneyFmt(pay) + ' บาท (' + bahtText(pay) + ')' : ' เป็นเงิน .................... บาท') + (fine != null ? ' โดยหักค่าปรับ ' + moneyFmt(fine) + ' บาท คงเหลือจ่าย ' + moneyFmt(pay - fine) + ' บาท (' + bahtText(pay - fine) + ')' : ''));
+      out.push('จึงทำใบรับรองผลการปฏิบัติงานฉบับนี้ไว้เป็นหลักฐาน จำนวน 2 ฉบับ มอบให้ผู้รับจ้าง 1 ฉบับ และเจ้าหน้าที่ 1 ฉบับ เพื่อประกอบการเบิกจ่ายเงิน และขอรายงานผู้อำนวยการวิทยาลัยอาชีวศึกษาเพชรบุรีเพื่อโปรดทราบ ตามข้อ 176 (4) แห่ง' + RULE);
+    } else if (a.type === 'extend') {
+      var give = parseInt(a.giveDays, 10) || 0, ext = a.mode.indexOf('ขยาย') === 0;
+      out.push(adContract());
+      out.push('ผู้รับจ้างได้มีหนังสือ' + (a.reqNo ? ' ที่ ' + a.reqNo : '') + ' ลงวันที่ ' + adDate(a.reqDate) + ' ขอ' + a.mode + ' จำนวน ' + (a.reqDays || '..........') + ' วัน โดยอ้างเหตุว่า ' + (String(a.cause || '').trim() || '....................') + ' ซึ่งเหตุดังกล่าวสิ้นสุดลงเมื่อวันที่ ' + adDate(a.causeEnd));
+      out.push('คณะกรรมการตรวจรับพัสดุได้ตรวจสอบข้อเท็จจริงร่วมกับผู้ควบคุมงานและบันทึกการปฏิบัติงานประจำวันแล้ว เห็นว่าเหตุที่ผู้รับจ้างอ้างเป็น' + a.causeType + ' ตามมาตรา 102 แห่ง' + ACT + ' และผู้รับจ้างได้แจ้งเหตุเป็นหนังสือภายใน 15 วัน นับถัดจากวันที่เหตุนั้นสิ้นสุดลง ตามข้อ 182 แห่ง' + RULE);
+      out.push('จึงเห็นควร' + (ext ? 'ขยายเวลาทำการตามสัญญา' : 'งดหรือลดค่าปรับ') + 'ให้แก่ผู้รับจ้าง จำนวน ' + (give || '..........') + ' วัน ตามจำนวนวันที่มีเหตุเกิดขึ้นจริง' + (ext && give && p.end ? ' ทำให้สัญญาสิ้นสุดวันที่ ' + adDate(addDaysISO(p.end, give)) : ''));
+      out.push('จึงเรียนมาเพื่อโปรดพิจารณา');
+    } else if (a.type === 'defect') {
+      var found = String(a.defect || '').trim();
+      out.push(adContract());
+      out.push('คณะกรรมการตรวจรับพัสดุได้ตรวจรับงานงวดสุดท้ายเมื่อวันที่ ' + adDate(a.acceptDate) + (p.warranty ? ' โดยสัญญากำหนดระยะเวลารับประกันความชำรุดบกพร่อง ' + p.warranty + ' นับถัดจากวันที่ตรวจรับงาน' : ''));
+      out.push('ข้าพเจ้าได้ตรวจสอบสภาพงานเมื่อวันที่ ' + adDate(a.defectDate) + ' แล้ว ' + (found ? 'พบความชำรุดบกพร่อง ดังนี้ ' + found : 'ไม่พบความชำรุดบกพร่องของงานตามสัญญา'));
+      out.push(found ? 'จึงเห็นควรมีหนังสือแจ้งให้ผู้รับจ้างเข้าแก้ไขซ่อมแซมให้แล้วเสร็จภายในเวลาที่สัญญากำหนด นับถัดจากวันที่ได้รับแจ้ง หากผู้รับจ้างไม่ดำเนินการ ให้ใช้สิทธิตามสัญญาและหลักประกันสัญญาต่อไป' : 'หากพ้นกำหนดระยะเวลารับประกันแล้วไม่ปรากฏความชำรุดบกพร่อง เห็นควรพิจารณาคืนหลักประกันสัญญาให้แก่ผู้รับจ้างตามระเบียบต่อไป');
+      out.push('จึงเรียนมาเพื่อโปรดทราบและพิจารณา');
+    } else {
+      var ev = String(a.evType || '').split('|');
+      out.push(adContract());
+      out.push('ด้วยเมื่อวันที่ ' + adDate(a.evDate) + ' ได้เกิดเหตุในการปฏิบัติงานตามสัญญา ดังนี้ ' + (String(a.evDetail || '').trim() || '....................'));
+      out.push('เหตุดังกล่าวอาจเข้าข่ายกรณี' + ev[0] + ' ซึ่งระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ (ฉบับที่ 3) พ.ศ. 2569 กำหนดให้ประเมินผลการปฏิบัติงานของผู้ประกอบการและบันทึกคะแนนความเสียหาย' + (ev[1] ? ' จำนวน ' + ev[1] + ' คะแนน' : ''));
+      out.push('จึงเรียนมาเพื่อโปรดพิจารณาตรวจสอบว่าโครงการนี้อยู่ในข่ายที่ต้องประเมินผลการปฏิบัติงานของผู้ประกอบการหรือไม่ และหากอยู่ในข่าย โปรดสั่งการให้ดำเนินการในระบบ e-GP ตามหนังสือกรมบัญชีกลาง ด่วนที่สุด ที่ กค 0433.4/ว 507 ลงวันที่ 10 กรกฎาคม 2569 ต่อไป');
+    }
+    return out.join('\n');
+  }
+  function renderAdmin() {
+    var sel = $('ad-inst'), rows = state.inst.rows || []; sel.textContent = '';
+    rows.forEach(function (r, i) { var o = el('option'); o.value = String(i); o.textContent = 'งวดที่ ' + (i + 1) + (r.scope ? ' ' + String(r.scope).slice(0, 40) : ''); sel.append(o); });
+    sel.value = rows[parseInt(state.admin.inst, 10)] ? state.admin.inst : '0';
+    document.querySelectorAll('#admin [data-ad]').forEach(function (e) { e.hidden = e.getAttribute('data-ad').split(' ').indexOf(state.admin.type) < 0; });
+    if (!state.admin.body || typeof state.admin.body !== 'object') state.admin.body = {};
+    $('ad-body').value = state.admin.body[state.admin.type] || '';
+  }
+  $('ad-type').addEventListener('change', renderAdmin);
+  $('ad-body').addEventListener('input', function () { state.admin.body[state.admin.type] = this.value; save(); });
+  $('btn-addraft').addEventListener('click', function () { state.admin.body[state.admin.type] = adDraft(); $('ad-body').value = state.admin.body[state.admin.type]; save(); $('admin-status').textContent = 'ร่างแล้ว ตรวจและแก้ไขข้อความก่อนดาวน์โหลด'; });
+  $('btn-admin').addEventListener('click', function () {
+    var a = state.admin, p = state.project, st = $('admin-status'), txt = String($('ad-body').value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!txt.length) { st.textContent = 'กด "ร่างเนื้อความจากข้อมูล" หรือพิมพ์เนื้อความก่อน'; return; }
+    var ins = [1, 2, 3].map(function (n) { return { label: p['ins' + n + 'Pos'] || 'กรรมการ', name: p['ins' + n] || '' }; }).filter(function (u) { return u.name; });
+    var closing = /^จึงเรียนมา/.test(txt[txt.length - 1]) ? txt.pop() : '', memo, name;
+    if (a.type === 'accept') { memo = { plainTitle: 'ใบตรวจรับงานจ้าง', place: 'เขียนที่ ' + ((p.agency || 'วิทยาลัยอาชีวศึกษาเพชรบุรี').split(' ')[0]), dateLine: 'วันที่ ' + (a.date ? adDate(a.date) : '........................................'), paras: txt, signers: ins }; name = 'ใบตรวจรับงานจ้าง งวดที่ ' + ((parseInt(a.inst, 10) || 0) + 1); }
+    else if (a.type === 'extend') { memo = { docNo: a.no, date: a.date || today(), subject: 'รายงานความเห็นกรณีผู้รับจ้างขอ' + a.mode, to: a.to, paras: txt, closing: closing, signers: ins }; name = 'บันทึกความเห็น ' + a.mode; }
+    else if (a.type === 'defect') { memo = { docNo: a.no, date: a.date || today(), subject: 'รายงานผลการตรวจสอบความชำรุดบกพร่องของงานจ้างก่อสร้าง', to: a.to, paras: txt, closing: closing }; name = 'บันทึกตรวจสอบความชำรุดบกพร่อง'; }
+    else { memo = { docNo: a.no, date: a.date || today(), subject: 'รายงานเหตุที่อาจเข้าข่ายการประเมินผลการปฏิบัติงานของผู้ประกอบการ', to: a.to, paras: txt, closing: closing }; name = 'บันทึกรายงานเหตุประเมินผู้รับจ้าง'; }
+    if (!memo.closing) delete memo.closing;
+    saveMemo(memo, name + ' ' + (a.date || today()), st, this);
+  });
   $('btn-site').addEventListener('click', async function () {
     var st = $('site-status'), p = state.project, x = state.site;
     if (!downloads) return;
@@ -2522,8 +2641,8 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
   meetDefaults(false);
 
   /* three menus; the hash keeps the chosen one */
-  var VIEWS = ['home', 'daily', 'progress', 'weekly', 'invite', 'bk01', 'site', 'guide'];
-  var FORM_VIEWS = ['invite', 'bk01', 'site'];
+  var VIEWS = ['home', 'daily', 'progress', 'weekly', 'invite', 'bk01', 'site', 'admin', 'guide'];
+  var FORM_VIEWS = ['invite', 'bk01', 'site', 'admin'];
   function closeForms() { $('forms-menu').hidden = true; $('forms-btn').setAttribute('aria-expanded', 'false'); }
   function showView(v, keepScroll) {
     if (VIEWS.indexOf(v) < 0 || (ro && FORM_VIEWS.indexOf(v) >= 0)) v = 'home';
@@ -2691,7 +2810,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     finally { this.disabled = !downloads; }
   });
 
-  fill(); renderAll(); renderWeek(); renderInst(); renderTasks();
+  fill(); renderAll(); renderWeek(); renderInst(); renderTasks(); renderAdmin();
   if (!state.project.contractor && !state.project.supervisor) $('proj').open = true;
 
   /* capabilities arrive later; the form works without them */
@@ -2714,7 +2833,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     var roP = Promise.race([canP, new Promise(function (r) { setTimeout(function () { r(null); }, 5000); })]);
     Promise.all([cl.use('db'), roP]).then(function (a) { var x = a[0]; db = x; if (x) { loadWeek(); loadPlan(); loadProject(); } else $('week-status').textContent = 'มุมมองนี้เชื่อมต่อที่เก็บข้อมูลร่วมไม่ได้ รายงานรายวันจะเก็บในเครื่องนี้เท่านั้น'; });
     cl.use('downloads').then(function (d) {
-      downloads = d; $('btn-docx').disabled = !d; $('btn-wdocx').disabled = !d; $('btn-gpng').disabled = !d; $('btn-memo').disabled = !d; $('btn-inv').disabled = !d; $('btn-order').disabled = !d; $('btn-bk').disabled = !d; $('btn-site').disabled = !d;
+      downloads = d; $('btn-docx').disabled = !d; $('btn-wdocx').disabled = !d; $('btn-gpng').disabled = !d; $('btn-memo').disabled = !d; $('btn-inv').disabled = !d; $('btn-order').disabled = !d; $('btn-bk').disabled = !d; $('btn-site').disabled = !d; $('btn-admin').disabled = !d;
       if (!d) $('wdl-status').textContent = 'มุมมองนี้บันทึกไฟล์ไม่ได้';
       dlStatus(d ? 'ไฟล์ Word ใช้ฟอนต์ TH Sarabun New ขนาด 16 พอยต์ กระดาษ A4' : 'มุมมองนี้บันทึกไฟล์ไม่ได้ ผู้ใช้ต้องอยู่ในองค์กรเดียวกับเจ้าของหน้า หรือใช้ปุ่มคัดลอกข้อความแทน');
     });
