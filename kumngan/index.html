@@ -130,6 +130,15 @@ details.card summary{cursor:pointer;font-family:var(--display);font-weight:600;f
   <div id="home-tiles"></div>
   <dl id="home-info"></dl>
 </section>
+<section id="home-sched" data-view="home" aria-labelledby="hs-t">
+  <h2 id="hs-t">กำหนดการจัดซื้อจัดจ้าง</h2>
+  <p class="hint" id="hs-note"></p>
+  <ol id="sched-list"></ol>
+  <details id="sched-edit" class="ro-hide" style="margin-top:12px"><summary>แก้ไขกำหนดการ</summary>
+    <div id="sched-rows"></div>
+    <div class="btns"><button type="button" id="btn-sadd">เพิ่มขั้นตอน</button></div>
+  </details>
+</section>
 <details class="card" id="proj" data-view="home">
   <summary>แก้ไขข้อมูลเบื้องต้นของโครงการ (ตั้งครั้งเดียว ใช้ทุกเมนู)</summary>
   <div class="grid2">
@@ -245,6 +254,21 @@ details.card summary{cursor:pointer;font-family:var(--display);font-weight:600;f
 #home-info .sec{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;color:var(--ink)}
 @media (max-width:520px){#home-info{grid-template-columns:1fr;gap:0}#home-info dt{margin-top:8px;font-size:14px}}
 body.ro #proj{display:none}
+#home-sched ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#home-sched li{display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#home-sched li b.n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-family:var(--display)}
+#home-sched li .nm{font-weight:600}
+#home-sched li .rf{display:block;font-size:14px;color:var(--muted);font-weight:400}
+#home-sched li .dt{text-align:right;font-family:var(--display);font-weight:600;white-space:nowrap}
+#home-sched li .st{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+#home-sched li.done{opacity:.72}
+#home-sched li.done b.n{background:var(--accent);color:var(--accent-ink)}
+#home-sched li.now{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+#home-sched li.now b.n{background:#ffd23f;color:#14261b}
+#home-sched li.now .st{color:var(--accent);font-weight:600}
+#sched-edit .srow{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
+#sched-edit .srow .w{grid-column:1/-1}
+@media (max-width:520px){#home-sched li{grid-template-columns:34px 1fr}#home-sched li .dt{grid-column:2;text-align:left}}
 #ro-banner{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 #ro-banner[hidden]{display:none}
 #ro-banner b{font-family:var(--display)}
@@ -1700,6 +1724,16 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     project: { name: $('p-name').value, agency: $('p-agency').value, contractor: '', contractNo: '', start: '2027-01-22', end: '2027-07-20', signDate: '2027-01-21', days: '180', supervisor: '', supervisorPos: '', conName: '', conPos: '',
       location: 'หอประชุมวิทยาลัยอาชีวศึกษาเพชรบุรี เลขที่ 300 ถนนราชวิถี ตำบลคลองกระแชง อำเภอเมือง จังหวัดเพชรบุรี 76000', budget: '6836000', midPrice: '', fineRate: '', warranty: '',
       ins1: 'นายอรุณ หวังอารี', ins1Pos: 'ประธานกรรมการ', ins2: 'นายณรงค์ เพชรมาก', ins2Pos: 'กรรมการ', ins3: 'นายนรินทร์ ศรีหะนาม', ins3Pos: 'กรรมการและเลขานุการ',
+      sched: [
+        { name: 'อนุมัติแบบรูปรายการ TOR และราคากลาง', ref: 'มาตรา 11 ข้อ 21', start: '2026-12-17', end: '' },
+        { name: 'อนุมัติรายงานขอจ้าง แต่งตั้งคณะกรรมการ และลงร่างประกาศกับร่างเอกสารประกวดราคาใน e-GP', ref: 'ข้อ 22, 25, 45', start: '2026-12-21', end: '' },
+        { name: 'รับฟังความคิดเห็นร่างประกาศ 3 วันทำการ', ref: 'ข้อ 46', start: '2026-12-22', end: '2026-12-24' },
+        { name: 'สรุปผลรับฟังความคิดเห็น ผู้อำนวยการเห็นชอบ ลงประกาศเชิญชวนพร้อมราคากลาง', ref: 'ข้อ 47–48', start: '2026-12-25', end: '' },
+        { name: 'เผยแพร่ประกาศเชิญชวน 10 วันทำการ', ref: 'ข้อ 51', start: '2026-12-28', end: '2027-01-12' },
+        { name: 'วันยื่นข้อเสนอ (วันเดียว)', ref: 'ข้อ 51', start: '2027-01-13', end: '' },
+        { name: 'คณะกรรมการพิจารณาผล ผู้อำนวยการอนุมัติ ประกาศผู้ชนะ', ref: 'ข้อ 55–59', start: '2027-01-14', end: '' },
+        { name: 'ระยะอุทธรณ์ 7 วันทำการ', ref: 'มาตรา 117', start: '2027-01-15', end: '2027-01-25' },
+        { name: 'ลงนามสัญญาได้เร็วสุด', ref: 'มาตรา 66', start: '2027-01-26', end: '' }],
       order: 'คำสั่งวิทยาลัยอาชีวศึกษาเพชรบุรี ที่ 915/2569 ลงวันที่ 26 ตุลาคม 2569', director: 'นางสิริรัตน์ พูลผล', method: 'ประกวดราคาอิเล็กทรอนิกส์ (e-bidding)', fund: 'งบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2570 งบลงทุน ค่าที่ดินและสิ่งก่อสร้าง', area: 'อาคารชั้นเดียว พื้นที่ใช้สอยประมาณ 1,200 ตารางเมตร',
       sup1: 'นางสายใจ รามพันธ์', sup1Pos: 'ประธานกรรมการควบคุมงาน', sup2: 'นายวรปรัชญ์ ปะถานะ', sup2Pos: 'กรรมการควบคุมงาน', sup3: 'นางจรรยพร ภู่สำราญ', sup3Pos: 'กรรมการและเลขานุการ' },
     day: { date: today(), no: '1', am: 'แจ่มใส', pm: 'แจ่มใส', time: '08.00–17.00 น.', note: '', pct: '' },
@@ -1819,7 +1853,37 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
   var path = function (b) { return b.getAttribute('data-bind').split('.'); };
   var fill = function () { binds.forEach(function (b) { var p = path(b); b.value = state[p[0]][p[1]] || ''; }); $('thai-digits').checked = state.thaiDigits;
     document.querySelectorAll('.wx input').forEach(function (r) { r.checked = state.day[r.name.slice(3)] === r.value; }); derived(); };
+  function schedList() { return Array.isArray(state.project.sched) ? state.project.sched : (state.project.sched = []); }
+  function renderSched() {
+    var ol = $('sched-list'); if (!ol) return; ol.textContent = '';
+    var t = today(), list = schedList(), cur = -1;
+    list.forEach(function (x, i) { var e = x.end || x.start; if (cur < 0 && x.start && e >= t) cur = i; });
+    list.forEach(function (x, i) {
+      var e = x.end || x.start, li = el('li'), n = el('b', 'n'), nm = el('div', 'nm'), rf = el('span', 'rf'), dt = el('div', 'dt'), stt = el('span', 'st'), status;
+      if (!x.start) status = 'ยังไม่กำหนดวัน';
+      else if (e < t) { status = 'ผ่านแล้ว'; li.className = 'done'; }
+      else if (x.start <= t) { status = x.start === e ? 'วันนี้' : 'อยู่ระหว่างดำเนินการ'; li.className = 'now'; }
+      else { var dd = Math.round((Date.parse(x.start) - Date.parse(t)) / 864e5); status = 'อีก ' + dd + ' วัน'; if (i === cur) li.className = 'now'; }
+      n.textContent = String(i + 1); nm.textContent = x.name || ''; rf.textContent = x.ref || ''; nm.append(rf);
+      dt.textContent = x.start ? thaiShortDate(x.start) + (x.end && x.end !== x.start ? ' ถึง ' + thaiShortDate(x.end) : '') : '–'; stt.textContent = status; dt.append(stt);
+      li.append(n, nm, dt); ol.append(li);
+    });
+    var last = list[list.length - 1];
+    $('hs-note').textContent = !list.length ? 'ยังไม่มีกำหนดการ' : cur < 0 ? 'ผ่านครบทุกขั้นตอนแล้ว' : 'ขั้นตอนถัดไปคือขั้นที่ ' + (cur + 1) + ' จาก ' + list.length + (last && last.start ? ' · ลงนามสัญญาได้เร็วสุด ' + thaiShortDate(last.start) : '');
+  }
+  function renderSchedEdit() {
+    var box = $('sched-rows'); if (!box) return; box.textContent = '';
+    var touch = function () { state.project.updatedAt = new Date().toISOString(); save(); renderSched(); if (!ro) { clearTimeout(pushT); pushT = setTimeout(pushProject, 2000); } };
+    schedList().forEach(function (x, i) {
+      var row = el('div', 'srow');
+      var f = function (lab, key, type, cls) { var l = el('label', cls || ''), sp = el('span', 'lbl'), inp = el('input'); sp.textContent = lab; inp.type = type; inp.value = x[key] || ''; inp.addEventListener('input', function () { x[key] = inp.value; touch(); }); l.append(sp, inp); return l; };
+      var del = el('button'); del.type = 'button'; del.textContent = 'ลบขั้นตอนนี้'; del.addEventListener('click', function () { state.project.sched.splice(i, 1); touch(); renderSchedEdit(); });
+      row.append(f('ขั้นที่ ' + (i + 1), 'name', 'text', 'w'), f('ระเบียบ/ข้อกำหนด', 'ref', 'text'), el('span'), f('วันที่เริ่ม', 'start', 'date'), f('ถึงวันที่ (ถ้าเป็นช่วง)', 'end', 'date'), del);
+      box.append(row);
+    });
+  }
   function renderHome() {
+    renderSched();
     var p = state.project, num = function (v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : null; };
     $('home-name').textContent = p.name || 'ยังไม่ได้ตั้งชื่อโครงการ'; $('home-agency').textContent = p.agency || '';
     var tiles = $('home-tiles'), info = $('home-info'); tiles.textContent = ''; info.textContent = '';
@@ -2457,6 +2521,8 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     if (hist[this.value]) openDay(this.value, true);
     else { state.day.note = ''; state.day.pct = ''; state.day.no = ''; state.report = blankReport(); fill(); renderAll(); dlStatus('ไม่มีรายงานที่บันทึกไว้ของวันที่ ' + thaiDateText(this.value)); }
   });
+  $('btn-sadd').addEventListener('click', function () { schedList().push({ name: '', ref: '', start: '', end: '' }); renderSchedEdit(); save(); });
+  $('sched-edit').addEventListener('toggle', function () { if (this.open) renderSchedEdit(); });
   $('btn-ro-preview').addEventListener('click', function () { setRO(true); window.scrollTo({ top: 0 }); });
   $('btn-ro-exit').addEventListener('click', function () { try { location.reload(); } catch (e) { $('ro-text').textContent = 'ปิดแล้วเปิดหน้านี้ใหม่เพื่อกลับสู่โหมดแก้ไข'; } });
   /* หลังปรับตาม TOR ใหม่: เก็บค่าที่ที่เก็บข้อมูลมีแต่เครื่องนี้ยังว่างไว้ก่อน แล้วจึงส่งแผนและข้อมูลโครงการชุดใหม่ขึ้นไป */
