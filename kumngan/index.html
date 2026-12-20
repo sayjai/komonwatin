@@ -142,12 +142,17 @@ details.card summary{cursor:pointer;font-family:var(--display);font-weight:600;f
     <label><span class="lbl">วันลงนามสัญญา</span><input type="date" data-bind="project.signDate"></label>
     <label><span class="lbl">ระยะเวลาก่อสร้าง (วัน)</span><input type="text" data-bind="project.days" inputmode="numeric"></label>
     <label class="full"><span class="lbl">สถานที่ก่อสร้าง</span><input type="text" data-bind="project.location"></label>
+    <label class="full"><span class="lbl">ลักษณะอาคาร</span><input type="text" data-bind="project.area"></label>
+    <label class="full"><span class="lbl">แหล่งงบประมาณ</span><input type="text" data-bind="project.fund"></label>
+    <label><span class="lbl">วิธีจัดจ้าง</span><input type="text" data-bind="project.method"></label>
+    <label><span class="lbl">ผู้อำนวยการวิทยาลัย (ผู้ว่าจ้าง)</span><input type="text" data-bind="project.director"></label>
+    <label class="full"><span class="lbl">คำสั่งแต่งตั้งคณะกรรมการ</span><input type="text" data-bind="project.order"></label>
     <label><span class="lbl">วงเงินงบประมาณ (บาท)</span><input type="text" data-bind="project.budget" inputmode="decimal"></label>
     <label><span class="lbl">ราคากลาง (บาท)</span><input type="text" data-bind="project.midPrice" inputmode="decimal"></label>
     <label><span class="lbl">ค่าจ้างตามสัญญา (บาท)</span><input type="text" data-bind="inst.amount" inputmode="decimal"></label>
     <label><span class="lbl">อัตราค่าปรับต่อวัน (ร้อยละของค่าจ้าง)</span><input type="text" data-bind="project.fineRate" inputmode="decimal" placeholder="เช่น 0.10"></label>
     <label><span class="lbl">ระยะเวลารับประกันความชำรุดบกพร่อง</span><input type="text" data-bind="project.warranty" placeholder="เช่น 2 ปี"></label>
-    <p class="full hint" style="margin:0">คณะกรรมการตรวจรับพัสดุ ตามคำสั่งวิทยาลัยอาชีวศึกษาเพชรบุรี ที่ 915/2569</p>
+    <p class="full hint" style="margin:0">คณะกรรมการตรวจรับงานก่อสร้าง ตามคำสั่งวิทยาลัยอาชีวศึกษาเพชรบุรี ที่ 915/2569 (คณะกรรมการชุดอื่นแก้รายชื่อได้ที่เมนู แบบฟอร์ม &gt; หนังสือเชิญประชุมคณะกรรมการ)</p>
     <label><span class="lbl">กรรมการตรวจรับคนที่ 1</span><input type="text" data-bind="project.ins1"></label>
     <label><span class="lbl">ตำแหน่งในคณะกรรมการ</span><input type="text" data-bind="project.ins1Pos"></label>
     <label><span class="lbl">กรรมการตรวจรับคนที่ 2</span><input type="text" data-bind="project.ins2"></label>
@@ -1694,7 +1699,8 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
   var state = {
     project: { name: $('p-name').value, agency: $('p-agency').value, contractor: '', contractNo: '', start: '2027-01-22', end: '2027-07-20', signDate: '2027-01-21', days: '180', supervisor: '', supervisorPos: '', conName: '', conPos: '',
       location: 'หอประชุมวิทยาลัยอาชีวศึกษาเพชรบุรี เลขที่ 300 ถนนราชวิถี ตำบลคลองกระแชง อำเภอเมือง จังหวัดเพชรบุรี 76000', budget: '6836000', midPrice: '', fineRate: '', warranty: '',
-      ins1: 'นายอรุณ หวังอารี', ins1Pos: 'ประธานกรรมการ', ins2: 'นายณรงค์ เพชรมาก', ins2Pos: 'กรรมการ', ins3: 'นายนรินทร์ ศรีหะนาม', ins3Pos: 'กรรมการ',
+      ins1: 'นายอรุณ หวังอารี', ins1Pos: 'ประธานกรรมการ', ins2: 'นายณรงค์ เพชรมาก', ins2Pos: 'กรรมการ', ins3: 'นายนรินทร์ ศรีหะนาม', ins3Pos: 'กรรมการและเลขานุการ',
+      order: 'คำสั่งวิทยาลัยอาชีวศึกษาเพชรบุรี ที่ 915/2569 ลงวันที่ 26 ตุลาคม 2569', director: 'นางสิริรัตน์ พูลผล', method: 'ประกวดราคาอิเล็กทรอนิกส์ (e-bidding)', fund: 'งบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2570 งบลงทุน ค่าที่ดินและสิ่งก่อสร้าง', area: 'อาคารชั้นเดียว พื้นที่ใช้สอยประมาณ 1,200 ตารางเมตร',
       sup1: 'นางสายใจ รามพันธ์', sup1Pos: 'ประธานกรรมการควบคุมงาน', sup2: 'นายวรปรัชญ์ ปะถานะ', sup2Pos: 'กรรมการควบคุมงาน', sup3: 'นางจรรยพร ภู่สำราญ', sup3Pos: 'กรรมการและเลขานุการ' },
     day: { date: today(), no: '1', am: 'แจ่มใส', pm: 'แจ่มใส', time: '08.00–17.00 น.', note: '', pct: '' },
     report: blankReport(), thaiDigits: false,
@@ -1739,7 +1745,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); hadLocal = !!saved;
     if (saved) ['project', 'day', 'report', 'week', 'inst', 'meet', 'bk', 'site', 'admin'].forEach(function (k) { if (saved[k]) Object.assign(state[k], saved[k]); });
     if (saved) state.thaiDigits = !!saved.thaiDigits;
-    if (saved) state.sched2 = !!saved.sched2;
+    if (saved) { state.sched2 = !!saved.sched2; state.tor3 = !!saved.tor3; state.ord915 = !!saved.ord915; }
     Object.keys(LISTS).forEach(function (k) { if (!Array.isArray(state.report[k])) state.report[k] = []; });
     if (!Array.isArray(state.inst.rows)) state.inst.rows = [];
     if (!Array.isArray(state.inst.tasks)) state.inst.tasks = [];
@@ -1760,6 +1766,45 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
       var oldStart = '1,4,8,14,26,34,36,42,44,60,68,84,86,90,88,102,112,114', tk = state.inst.tasks || [];
       if (tk.map(function (t) { return t.start; }).join(',') === oldStart) tk.forEach(function (t) { t.start = String(Math.round((parseFloat(t.start) - 1) * 1.5) + 1); t.dur = String(Math.min(Math.round(parseFloat(t.dur) * 1.5), 180 - parseFloat(t.start) + 1)); });
     }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  /* one-time: TOR ฉบับปรับ 17 ธ.ค. 2569 และปฏิทินจัดซื้อจัดจ้างใหม่ (ลงนามสัญญาเร็วสุด 26 ม.ค. 2570 ระยะเวลา 180 วันนับถัดจากวันลงนาม) */
+  var torPush = false;
+  if (!state.tor3) {
+    state.tor3 = true; torPush = true;
+    var T3 = new Date().toISOString(), pj = state.project;
+    pj.signDate = '2027-01-26'; pj.start = '2027-01-27'; pj.end = '2027-07-25'; pj.days = '180'; pj.budget = '6836000'; pj.midPrice = '7032622.77';
+    pj.fineRate = '0.10'; pj.warranty = '2 ปี (ครุภัณฑ์ไม่น้อยกว่า 1 ปี)'; pj.updatedAt = T3;
+    state.bk.price = '7032622.77'; state.bk.date = '2026-11-27';
+    if (/^ปรับปรุงหอประชุมวิทยาลัยอาชีวศึกษาเพชรบุรี ประกอบด้วยงานรื้อถอน งานหลังคาและรางน้ำ งานผนัง/.test(state.bk.desc || '')) state.bk.desc = 'ปรับปรุงหอประชุมวิทยาลัยอาชีวศึกษาเพชรบุรี จำนวน 1 หลัง ประกอบด้วยงานเตรียมการและรื้อถอน งานหลังคาและรางน้ำ งานโครงสร้างเวทีและผนัง งานเดินท่อร้อยสายไฟฟ้าและสื่อสาร งานฝ้าเพดาน งานประตู-หน้าต่าง งานตกแต่งผิวและงานสี งานติดตั้งอุปกรณ์ไฟฟ้าและสื่อสาร งานพื้น และครุภัณฑ์จัดซื้อ 5 รายการ';
+    var torRows = [
+      ['งานรื้อถอนทั้งหมด (หมวด 1) และงานหลังคาและรางน้ำทั้งหมด (หมวด 2) พ่นโฟม PU ใต้แผ่นหลังคาเดิม ทากันซึมรางน้ำเดิม ทาสีโครงถักและรางน้ำส่วนที่ยื่นนอกอาคาร ติดตั้งท่อระบายน้ำเหล็กกล่อง', '10', '30'],
+      ['งานผนังก่อ ฉาบ ผนังโครงเหล็กและผนังช่วงบนกรุวีว่าบอร์ด ผนังปิดช่องเหนือคาน โครงเหล็กเวที เดินสายเมน สายป้อน รางเดินสาย สายวงจรเครื่องปรับอากาศ ร้อยท่อดวงโคม สวิตช์ เต้ารับ พัดลม สายระบบสื่อสาร ท่อน้ำทิ้งและโครงยึดแขวนเครื่องปรับอากาศเหนือฝ้าเพดาน', '25', '75'],
+      ['งานฝ้าเพดานทั้งหมด (หมวด 6) และงานติดตั้งประตู-หน้าต่างทั้งหมด (หมวด 7)', '15', '110'],
+      ['งานสีทั้งหมด (หมวด 8) งานพื้นทั้งหมด (หมวด 4) งานเวทีส่วนที่เหลือ ฉากหลังเวที พื้นยกห้องควบคุม ระแนงไม้เทียม ช่องแสง ติดฟิล์ม ติดตั้งตู้ MDB ตู้โหลดเซ็นเตอร์ ระบบสายดิน ดวงโคม สวิตช์ เต้ารับ และอุปกรณ์ระบบสื่อสาร', '20', '150'],
+      ['ติดตั้งและทดสอบครุภัณฑ์ทุกรายการ ทดสอบระบบไฟฟ้าและสื่อสาร จัดทำแบบ as-built และป้ายชื่อวงจร ทำความสะอาดและงานส่วนที่เหลือทั้งหมดตามสัญญา', '30', '180']];
+    var oldRows = state.inst.rows || [];
+    state.inst.rows = torRows.map(function (r, i) { var o = oldRows[i] || {}; return Object.assign({ done: '' }, o, { scope: r[0], pay: r[1], due: r[2] }); });
+    state.inst.tasks = [
+      ['เตรียมการ กั้นเขตก่อสร้าง ป้องกันพื้นหินขัด', '1', 1, 5], ['รื้อเวทีไม้ ดวงโคม สายไฟ พัดลมเพดาน และท่อระบายน้ำเดิม', '1', 4, 10],
+      ['ตรวจสภาพหลังคาและพ่นโฟม PU ใต้แผ่นหลังคาเดิม', '1', 12, 12], ['ปรับปรุงรางน้ำ เปลี่ยนท่อระบายน้ำ ทาสีโครงถักส่วนนอกอาคาร', '1', 18, 13],
+      ['โครงเหล็กเวที', '2', 31, 20], ['ผนังก่อ ฉาบ และผนังโครงเหล็กกรุซีเมนต์บอร์ด', '2', 31, 30], ['ผนังช่วงบนและปิดช่องเหนือคาน', '2', 45, 25],
+      ['เดินท่อร้อยสายไฟฟ้าและสื่อสาร', '2', 40, 36], ['ท่อน้ำทิ้งและโครงยึดแขวนเครื่องปรับอากาศ', '2', 55, 21],
+      ['ฝ้าเพดานยิปซัมบอร์ด', '3', 76, 30], ['ประตูและหน้าต่าง', '3', 90, 21],
+      ['งานสีภายในและภายนอก', '4', 111, 30], ['เวทีส่วนที่เหลือ ฉากหลังเวที และงานตกแต่งผิว', '4', 111, 30], ['ติดตั้งตู้ไฟฟ้า ดวงโคม สวิตช์ เต้ารับ อุปกรณ์สื่อสาร', '4', 120, 25], ['ขัดล้างและเคลือบเงาพื้นหินขัด', '4', 138, 13],
+      ['ติดตั้งครุภัณฑ์ (เครื่องปรับอากาศ พัดลม จอ LED ถังดับเพลิง)', '5', 151, 20], ['ทดสอบระบบ แบบ as-built ป้ายชื่อวงจร', '5', 168, 9], ['เก็บงาน ทำความสะอาด ส่งมอบงาน', '5', 175, 6]
+    ].map(function (t) { return { name: t[0], inst: t[1], start: String(t[2]), dur: String(t[3]), pct: '' }; });
+    state.inst.updatedAt = T3;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  /* one-time: รายละเอียดตามคำสั่งที่ 915/2569 ฉบับที่ผู้ใช้ส่งมา 20 ธ.ค. 2569 */
+  if (!state.ord915) {
+    state.ord915 = true; torPush = true;
+    var pq = state.project;
+    if (pq.ins3 === 'นายนรินทร์ ศรีหะนาม' && pq.ins3Pos === 'กรรมการ') pq.ins3Pos = 'กรรมการและเลขานุการ';
+    if (state.meet.members && state.meet.members.bid === 'นางเพ็ญศรี ดิฐิโต, ประธานกรรมการ\nนางสาวแคทรีริน เอี่ยมศิริ, กรรมการ\nนางสาวสมสุข ตรีเมืองปักษ์, กรรมการและเลขานุการ') state.meet.members.bid = 'นางสาวแคทรีริน เอี่ยมศิริ, ประธานกรรมการ\nนายณรงค์ แก้วคำ, กรรมการ\nนายขจร ชูศรี, กรรมการ\nนางสาววงค์เดือน ลีลาอัมพรสิน, กรรมการ\nนางสาวสมสุข ตรีเมืองปักษ์, กรรมการและเลขานุการ';
+    if (!String(state.site.signer || '').trim()) state.site.signer = pq.director || '';
+    pq.updatedAt = new Date().toISOString();
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   if (!state.week.start) { var wd0 = new Date(); state.week.start = addDaysISO(today(), -((wd0.getDay() + 6) % 7)); }
@@ -1790,17 +1835,20 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     tile(String(Object.keys(hist).length), 'รายงานประจำวันที่บันทึก');
     if (num(state.inst.amount) != null) tile(moneyFmt(state.inst.amount), 'ค่าจ้างตามสัญญา (บาท)'); else if (num(p.budget) != null) tile(moneyFmt(p.budget), 'วงเงินงบประมาณ (บาท)');
     sec('สัญญาและระยะเวลา');
-    row('สถานที่ก่อสร้าง', p.location); row('ผู้รับจ้าง', p.contractor || 'ยังไม่ได้ระบุ'); row('สัญญาเลขที่', p.contractNo);
+    row('สถานที่ก่อสร้าง', p.location); row('ลักษณะอาคาร', p.area); row('วิธีจัดจ้าง', p.method); row('ผู้รับจ้าง', p.contractor || 'ยังไม่ได้ระบุ'); row('สัญญาเลขที่', p.contractNo);
     row('วันลงนามสัญญา', p.signDate ? thaiDateText(p.signDate) : ''); row('วันเริ่มสัญญา', p.start ? thaiDateText(p.start) : ''); row('วันสิ้นสุดสัญญา', p.end ? thaiDateText(p.end) : '');
     row('ระยะเวลาก่อสร้าง', p.days ? p.days + ' วัน' : '');
     sec('วงเงิน');
-    row('วงเงินงบประมาณ', baht(p.budget)); row('ราคากลาง', baht(p.midPrice)); row('ค่าจ้างตามสัญญา', baht(state.inst.amount) || 'ยังไม่ได้ระบุ');
+    row('แหล่งงบประมาณ', p.fund); row('วงเงินงบประมาณ', baht(p.budget)); row('ราคากลาง', baht(p.midPrice)); row('ค่าจ้างตามสัญญา', baht(state.inst.amount) || 'ยังไม่ได้ระบุ');
     var fr = num(p.fineRate), am = num(state.inst.amount);
     row('ค่าปรับต่อวัน', fr == null ? '' : 'ร้อยละ ' + p.fineRate + ' ของค่าจ้าง' + (am == null ? '' : ' คิดเป็น ' + moneyFmt(Math.round(am * fr) / 100) + ' บาทต่อวัน'));
     row('รับประกันความชำรุดบกพร่อง', p.warranty);
     var people = function (keys) { return keys.map(function (k) { return p[k] ? p[k] + (p[k + 'Pos'] ? ' (' + p[k + 'Pos'] + ')' : '') : ''; }).filter(Boolean).join('\n'); };
-    sec('ผู้เกี่ยวข้อง');
-    row('ผู้ควบคุมงาน', people(['sup1', 'sup2', 'sup3'])); row('คณะกรรมการตรวจรับพัสดุ', people(['ins1', 'ins2', 'ins3']));
+    sec('ผู้เกี่ยวข้องและคณะกรรมการ');
+    row('ผู้อำนวยการวิทยาลัย', p.director); row('คำสั่งแต่งตั้ง', p.order);
+    var com = function (k) { if (typeof COMS !== 'object' || !COMS || !COMS[k]) return ''; var t = (state.meet.members && state.meet.members[k]) || COMS[k].members; return parseMembers(t).map(function (u) { return u.name + (u.pos ? ' (' + u.pos + ')' : ''); }).join('\n'); };
+    row('คณะกรรมการจัดทำแบบรูปรายการ (TOR)', com('tor')); row('คณะกรรมการจัดทำราคากลาง', com('price')); row('คณะกรรมการพิจารณาผลการประกวดราคา', com('bid'));
+    row('คณะกรรมการควบคุมงานก่อสร้าง', people(['sup1', 'sup2', 'sup3'])); row('คณะกรรมการตรวจรับงานก่อสร้าง', people(['ins1', 'ins2', 'ins3']));
     row('ผู้แทนผู้รับจ้าง', p.conName ? p.conName + (p.conPos ? ' (' + p.conPos + ')' : '') : '');
   }
   function derived() {
@@ -2411,6 +2459,20 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
   });
   $('btn-ro-preview').addEventListener('click', function () { setRO(true); window.scrollTo({ top: 0 }); });
   $('btn-ro-exit').addEventListener('click', function () { try { location.reload(); } catch (e) { $('ro-text').textContent = 'ปิดแล้วเปิดหน้านี้ใหม่เพื่อกลับสู่โหมดแก้ไข'; } });
+  /* หลังปรับตาม TOR ใหม่: เก็บค่าที่ที่เก็บข้อมูลมีแต่เครื่องนี้ยังว่างไว้ก่อน แล้วจึงส่งแผนและข้อมูลโครงการชุดใหม่ขึ้นไป */
+  function torSync(x) {
+    Promise.all([x.doc('config/plan').get(), x.doc('config/project').get()]).then(function (r) {
+      var pl = r[0].exists ? r[0].data() : null, pr = r[1].exists ? r[1].data() : null;
+      if (pl) {
+        (pl.rows || []).forEach(function (o, i) { var m = state.inst.rows[i]; if (m) ['done', 'sent'].forEach(function (k) { if (!m[k] && o[k]) m[k] = o[k]; }); });
+        if (pl.r4 && !Object.keys(state.inst.r4 || {}).length) state.inst.r4 = clone(pl.r4);
+        if (!state.inst.amount && pl.amount) state.inst.amount = pl.amount;
+      }
+      if (pr) Object.keys(pr).forEach(function (k) { if (k !== 'updatedAt' && !String(state.project[k] || '').trim() && pr[k]) state.project[k] = pr[k]; });
+      save(); fill(); renderInst(); renderTasks();
+      x.doc('config/plan').set(clone(state.inst)).catch(function () {}); pushProject();
+    }).catch(function () {});
+  }
   function chartJpeg() {
     return new Promise(function (res, rej) {
       var url = URL.createObjectURL(new Blob([progressChartSVG(chartData(FILE_C))], { type: 'image/svg+xml' })), im = new Image();
@@ -2594,7 +2656,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     price: { name: 'คณะกรรมการจัดทำราคากลางงานก่อสร้าง', purpose: 'พิจารณากำหนดราคากลางงานก่อสร้าง', topic: 'พิจารณากำหนดราคากลางงานก่อสร้าง',
       members: 'นางสายใจ รามพันธ์, ประธานกรรมการ\nนายอรุณ หวังอารี, กรรมการ\nนางสาวสุพรรณนาลักษณ์ จิระวังโส, กรรมการและเลขานุการ' },
     bid: { name: 'คณะกรรมการพิจารณาผลการประกวดราคาอิเล็กทรอนิกส์', purpose: 'พิจารณาผลการประกวดราคาอิเล็กทรอนิกส์ (e-bidding)', topic: 'พิจารณาผลการยื่นข้อเสนอและใบเสนอราคาในระบบ e-bidding',
-      members: 'นางเพ็ญศรี ดิฐิโต, ประธานกรรมการ\nนางสาวแคทรีริน เอี่ยมศิริ, กรรมการ\nนางสาวสมสุข ตรีเมืองปักษ์, กรรมการและเลขานุการ' },
+      members: 'นางสาวแคทรีริน เอี่ยมศิริ, ประธานกรรมการ\nนายณรงค์ แก้วคำ, กรรมการ\nนายขจร ชูศรี, กรรมการ\nนางสาววงค์เดือน ลีลาอัมพรสิน, กรรมการ\nนางสาวสมสุข ตรีเมืองปักษ์, กรรมการและเลขานุการ' },
     sup: { name: 'คณะกรรมการควบคุมงานก่อสร้าง', purpose: 'ติดตามผลการควบคุมงานและความก้าวหน้าของงานก่อสร้าง', topic: 'ติดตามความก้าวหน้าของงาน ปัญหาอุปสรรค และแนวทางการควบคุมงาน',
       members: 'นางสายใจ รามพันธ์, ประธานกรรมการ\nนายวรปรัชญ์ ปะถานะ, กรรมการ\nนางจรรยพร ภู่สำราญ, กรรมการและเลขานุการ' },
     insp: { name: 'คณะกรรมการตรวจรับงานก่อสร้าง', purpose: 'ตรวจรับงานจ้างก่อสร้าง งวดที่ ....', topic: 'ตรวจรับงานจ้างก่อสร้างตามงวดงานที่ผู้รับจ้างส่งมอบ',
@@ -2832,7 +2894,7 @@ if (typeof module !== 'undefined') module.exports = { buildReportDocx: buildRepo
     var canP = cl.use('user').then(function (u) { return u && u.can ? u.can('data.write') : null; }).catch(function () { return null; });
     canP.then(function (w) { if (w === false) setRO(false); });
     var roP = Promise.race([canP, new Promise(function (r) { setTimeout(function () { r(null); }, 5000); })]);
-    Promise.all([cl.use('db'), roP]).then(function (a) { var x = a[0]; db = x; if (x) { loadWeek(); loadPlan(); loadProject(); } else $('week-status').textContent = 'มุมมองนี้เชื่อมต่อที่เก็บข้อมูลร่วมไม่ได้ รายงานรายวันจะเก็บในเครื่องนี้เท่านั้น'; });
+    Promise.all([cl.use('db'), roP]).then(function (a) { var x = a[0]; db = x; if (x) { loadWeek(); loadPlan(); loadProject(); if (torPush && !ro) { torPush = false; torSync(x); } } else $('week-status').textContent = 'มุมมองนี้เชื่อมต่อที่เก็บข้อมูลร่วมไม่ได้ รายงานรายวันจะเก็บในเครื่องนี้เท่านั้น'; });
     cl.use('downloads').then(function (d) {
       downloads = d; $('btn-docx').disabled = !d; $('btn-wdocx').disabled = !d; $('btn-gpng').disabled = !d; $('btn-memo').disabled = !d; $('btn-inv').disabled = !d; $('btn-order').disabled = !d; $('btn-bk').disabled = !d; $('btn-site').disabled = !d; $('btn-admin').disabled = !d;
       if (!d) $('wdl-status').textContent = 'มุมมองนี้บันทึกไฟล์ไม่ได้';
